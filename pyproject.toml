@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "research-swarm"
+version = "0.1.0"
+description = "A self-correcting multi-agent research assistant built with LangGraph and open Hugging Face models."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Utkarsh Gehlot" }]
+
+dependencies = [
+    "langgraph>=0.2.0",
+    "transformers>=4.44.0",
+    "huggingface_hub>=0.24.0",
+    "ddgs>=9.0.0",
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+local = ["torch>=2.2.0", "accelerate>=0.30.0"]
+dev = ["pytest>=8.0.0", "pytest-mock>=3.14.0", "ruff>=0.6.0"]
+
+[project.scripts]
+research-swarm = "research_swarm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
